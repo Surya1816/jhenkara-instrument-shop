@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jhenkara | Musical Instrument Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🎵 Jhenkara</div>
+        <nav>
+            <button class="filter-btn active" onclick="filterItems('all')">All</button>
+            <button class="filter-btn" onclick="filterItems('strings')">Strings</button>
+            <button class="filter-btn" onclick="filterItems('percussion')">Percussion</button>
+            <button class="filter-btn" onclick="filterItems('wind')">Wind</button>
+        </nav>
+        <div class="cart-badge">Cart: <span id="cart-count">0</span></div>
+    </header>
+
+    <section class="hero">
+        <h1>Feel the Rhythm with Jhenkara</h1>
+        <p>Handcrafted classical and contemporary musical instruments delivered to your doorstep.</p>
+    </section>
+
+    <main class="products" id="product-list">
+        <!-- Products injected by script.js -->
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Jhenkara Musicals | Deployed via AWS CodePipeline & Docker</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

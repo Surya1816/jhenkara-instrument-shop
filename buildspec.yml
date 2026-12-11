@@ -1,0 +1,26 @@
+version: 0.2
+
+env:
+  parameter-store:
+    DOCKER_USERNAME: "/jhenkara/docker-username"
+    DOCKER_PASSWORD: "/jhenkara/docker-password"
+
+phases:
+  pre_build:
+    commands:
+      - echo "Logging in to Docker Hub..."
+      - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+  build:
+    commands:
+      - echo "Building Jhenkara Docker image..."
+      - docker build -t $DOCKER_USERNAME/jhenkara-app:latest .
+  post_build:
+    commands:
+      - echo "Pushing Docker image to Docker Hub..."
+      - docker push $DOCKER_USERNAME/jhenkara-app:latest
+      - echo "Build completed successfully!"
+
+artifacts:
+  files:
+    - appspec.yml
+    - scripts/**/*
